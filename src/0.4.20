@@ -1,0 +1,17 @@
+Collecting langchain==0.3.27
+  Using cached langchain-0.3.27-py3-none-any.whl.metadata (7.8 kB)
+Collecting langchain-core==0.3.27
+  Downloading langchain_core-0.3.27-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: langchain-chroma==0.2.5 in c:\users\fatto\appdata\local\programs\python\python310\lib\site-packages (0.2.5)
+Requirement already satisfied: chromadb in c:\users\fatto\appdata\local\programs\python\python310\lib\site-packages (0.6.3)
+Requirement already satisfied: langsmith in c:\users\fatto\appdata\local\programs\python\python310\lib\site-packages (0.1.147)
+INFO: pip is looking at multiple versions of langchain to determine which version is compatible with other requirements. This could take a while.
+
+The conflict is caused by:
+    The user requested langchain-core==0.3.27
+    langchain 0.3.27 depends on langchain-core<1.0.0 and >=0.3.72
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+

@@ -1,0 +1,117 @@
+# API Documentation
+
+## Core Components API
+
+### RAG Query Engine
+
+#### `query_rag(input_text, conversation_history)`
+**Purpose**: Process user queries through RAG pipeline
+
+**Parameters**:
+- `input_text` (str): User's question
+- `conversation_history` (list): Previous messages
+
+**Returns**:
+```python
+{
+    "response": str,      # Generated response
+    "sources": [          # Source documents
+        {
+            "display": str,     # Document name
+            "page": int,        # Page number  
+            "relevance": float  # Similarity score
+        }
+    ],
+    "processing_time": float
+}
+```
+
+**Example**:
+```python
+result = query_rag(
+    "Quelle est la procédure KYC?", 
+    conversation_history
+)
+print(result["response"])
+```
+
+### Deep Document Analyzer
+
+#### `analyze_document(content, analysis_type, custom_query)`
+**Purpose**: Perform deep analysis on full documents
+
+**Parameters**:
+- `content` (str): Full document content
+- `analysis_type` (str): Type of analysis ("control_points", "workflow_analysis", "compliance_check")
+- `custom_query` (str, optional): Custom analysis request
+
+**Returns**:
+```python
+{
+    "success": bool,
+    "analysis_type": str,
+    "result": str,           # Analysis results
+    "analysis_time": float,
+    "document_chars": int,
+    "result_chars": int
+}
+```
+
+### Document Router
+
+#### `route_for_analysis(user_query)`
+**Purpose**: Select appropriate document for analysis
+
+**Parameters**:
+- `user_query` (str): User's analysis request
+
+**Returns**:
+```python
+{
+    "selected_document": str,    # Document ID
+    "document_name": str,        # Human-readable name
+    "file_path": str,           # File system path
+    "confidence": float,        # Selection confidence
+    "reasoning": str            # Why this document
+}
+```
+
+## Configuration API
+
+### Config Class
+```python
+from core.config import Config
+
+# Model settings
+Config.LLM_MODEL              # "deepseek-r1"
+Config.EMBEDDING_MODEL        # "nomic-embed-text"
+Config.OLLAMA_NUM_CTX        # 32768
+
+# Performance settings  
+Config.VECTOR_SEARCH_K       # 3
+Config.CHUNK_SIZE           # 1000
+Config.BATCH_SIZE           # 100
+
+# Methods
+Config.get_ollama_options()  # Get Ollama configuration
+Config.validate_models()     # Check model availability
+```
+
+## Error Handling
+
+### Standard Error Response
+```python
+{
+    "success": False,
+    "error": str,           # Error message
+    "error_code": str,      # Error type
+    "timestamp": str,       # ISO timestamp
+    "context": dict         # Additional context
+}
+```
+
+### Common Error Codes
+- `MODEL_UNAVAILABLE`: Ollama model not loaded
+- `DOCUMENT_NOT_FOUND`: Document file missing
+- `ANALYSIS_FAILED`: Deep analysis error
+- `VECTOR_DB_ERROR`: ChromaDB connection issue

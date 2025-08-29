@@ -1,0 +1,50 @@
+{
+    "documents": {
+        "PR-CLT-P02-E01": {
+            "name": "Procédure Entrée en Relation Personne Physique",
+            "description": "Gestion complète de l'entrée en relation avec nouveaux clients personnes physiques - identification, vérification KYC/AML, documentation requise",
+            "keywords": [
+                "entrée en relation", "client", "identification", "kyc", "aml", 
+                "personne physique", "nouvelle relation", "vérification identité",
+                "documentation client", "due diligence", "connaissance client"
+            ],
+            "file_path": "data/compliance/PR-CLT-P02-E01.pdf",
+            "type": "procedure",
+            "department": "Client",
+            "version": "E01",
+            "last_updated": "2024"
+        },
+        "PR-CPT-P04-E01": {
+            "name": "Procédure Ouverture Compte Dépôt PP",
+            "description": "Procédures complètes d'ouverture de comptes de dépôt pour personnes physiques - types de comptes, documentation, validation, activation",
+            "keywords": [
+                "ouverture compte", "dépôt", "compte bancaire", "ouverture", 
+                "comptes", "personne physique", "activation compte", "validation",
+                "documentation compte", "types comptes", "procédure ouverture"
+            ],
+            "file_path": "data/compliance/PR-CPT-P04-E01.pdf",
+            "type": "procedure", 
+            "department": "Comptes",
+            "version": "E01",
+            "last_updated": "2024"
+        }
+    },
+    "analysis_types": {
+        "control_points": {
+            "name": "Points de Contrôle",
+            "description": "Identification de tous les points de contrôle, vérifications et validations dans la procédure"
+        },
+        "workflow_analysis": {
+            "name": "Analyse de Workflow", 
+            "description": "Analyse complète du flux de processus et des étapes"
+        },
+        "compliance_requirements": {
+            "name": "Exigences de Conformité",
+            "description": "Identification des exigences réglementaires et de conformité"
+        },
+        "roles_responsibilities": {
+            "name": "Rôles et Responsabilités",
+            "description": "Identification des acteurs et de leurs responsabilités"
+        }
+    }
+}
